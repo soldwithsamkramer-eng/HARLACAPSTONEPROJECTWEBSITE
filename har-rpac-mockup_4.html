@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invest in RPAC — Hawai'i Association of REALTORS®</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141f2b;
+    --ink-soft:#4b5b6b;
+    --ink-faint:#8996a3;
+    --paper:#ffffff;
+    --paper-soft:#f3f6f4;
+    --sand:#f3f6f4;
+    --line:#e3e8e6;
+    --navy:#002a5b;
+    --navy-dark:#001b3d;
+    --red:#4f9142;
+    --red-dark:#3d7433;
+    --gold:#77c25e;
+    --teal:#0a3f70;
+    --ocean:#002a5b;
+    --sunset:#8ed46b;
+    --hibiscus:#4f9142;
+    --radius:16px;
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wave-divider{display:block;width:100%;line-height:0;}
+  .wave-divider svg{width:100%;height:auto;display:block;}
+  .lei-rule{
+    height:10px;background-image:linear-gradient(135deg,var(--teal) 25%,transparent 25%),linear-gradient(225deg,var(--teal) 25%,transparent 25%),linear-gradient(45deg,var(--sunset) 25%,transparent 25%),linear-gradient(315deg,var(--sunset) 25%,transparent 25%);
+    background-position:10px 0,10px 0,0 0,0 0;background-size:20px 20px;background-repeat:repeat-x;opacity:.55;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .serif{font-family:'Fraunces',serif;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  section{padding:88px 0;}
+  h1,h2,h3{margin:0;font-weight:700;letter-spacing:-0.01em;}
+  p{margin:0;color:var(--ink-soft);}
+
+  /* TOP STRIP */
+  .top-strip{background:var(--navy-dark);color:#cdd8e2;font-size:12.5px;padding:8px 0;}
+  .top-strip .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .top-strip a{color:#cdd8e2;}
+  .top-strip .right{display:flex;gap:20px;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-mark{
+    width:42px;height:42px;border-radius:9px;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:15px;letter-spacing:-0.02em;
+    flex-shrink:0;
+  }
+  .logo-text{display:flex;flex-direction:column;line-height:1.15;}
+  .logo-text .org{font-size:12.5px;font-weight:600;color:var(--ink-soft);letter-spacing:.02em;}
+  .logo-text .rpac{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-0.01em;}
+  .logo-text .rpac span{color:var(--red);}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{
+    font-size:14px;font-weight:500;color:var(--ink-soft);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--navy);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:8px;font-size:14.5px;font-weight:700;
+    cursor:pointer;border:1px solid transparent;transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .btn-red{background:var(--red);color:#fff;}
+  .btn-red:hover{background:var(--red-dark);}
+  .btn-navy{background:var(--navy);color:#fff;}
+  .btn-navy:hover{background:var(--navy-dark);}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line);}
+  .btn-ghost:hover{background:var(--paper-soft);}
+  .btn-lg{padding:15px 28px;font-size:15.5px;border-radius:9px;}
+  .btn-white{background:#fff;color:var(--navy);}
+  .btn-white:hover{background:#f0f3f6;}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .menu-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;}
+
+  /* HERO */
+  .hero{
+    position:relative;overflow:hidden;padding:88px 0 0;
+    background:linear-gradient(155deg,var(--navy) 0%,var(--ocean) 58%,var(--teal) 82%,var(--sunset) 140%);
+    color:#fff;
+  }
+  .hero-inner{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;padding-bottom:80px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,0.12);color:#fff;
+    font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:100px;
+    margin-bottom:22px;letter-spacing:.03em;text-transform:uppercase;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,50px);line-height:1.12;color:#fff;
+  }
+  .hero h1 em{color:var(--gold);font-style:normal;}
+  .hero p.sub{
+    max-width:480px;margin-top:20px;font-size:16.5px;line-height:1.65;color:#d6e0e8;
+  }
+  .hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;}
+  .hero-disclaimer{margin-top:18px;font-size:12.5px;color:#a9bbc9;max-width:460px;}
+
+  /* THERMOMETER CARD */
+  .goal-card{
+    background:#fff;border-radius:16px;padding:28px;color:var(--ink);
+    box-shadow:0 30px 70px -25px rgba(0,0,0,0.45);
+  }
+  .goal-card h3{font-size:14px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+  .goal-amounts{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+  .goal-amounts .raised{font-size:30px;font-weight:800;color:var(--navy);}
+  .goal-amounts .of-goal{font-size:13.5px;color:var(--ink-faint);}
+  .progress-track{height:12px;border-radius:100px;background:var(--paper-soft);overflow:hidden;border:1px solid var(--line);}
+  .progress-fill{height:100%;width:64%;border-radius:100px;background:linear-gradient(90deg,var(--red),var(--gold));}
+  .goal-meta{display:flex;justify-content:space-between;margin-top:20px;padding-top:20px;border-top:1px solid var(--line);}
+  .goal-meta .stat .num{font-size:20px;font-weight:800;color:var(--navy);}
+  .goal-meta .stat .lbl{font-size:12px;color:var(--ink-faint);margin-top:2px;}
+
+  /* LOGOS / CHAPTERS STRIP */
+  .chapters{padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-soft);}
+  .chapters p{text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:26px;}
+  .chapter-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+  .chapter-row span{font-weight:700;font-size:15.5px;color:var(--ink-soft);}
+
+  /* BREADCRUMB */
+  .breadcrumb{background:var(--paper-soft);border-bottom:1px solid var(--line);}
+  .breadcrumb .wrap{display:flex;align-items:center;gap:8px;padding:12px 32px;font-size:13px;color:var(--ink-faint);}
+  .breadcrumb a{color:var(--ink-soft);font-weight:500;}
+  .breadcrumb a:hover{color:var(--red);}
+  .breadcrumb .sep{color:var(--ink-faint);}
+  .breadcrumb .current{color:var(--red);font-weight:600;}
+
+  /* SECTION HEADS */
+  .section-head{max-width:640px;margin:0 auto 52px;text-align:center;}
+  .section-head .eyebrow{background:var(--paper-soft);color:var(--red);}
+  .section-head .eyebrow .dot{background:var(--red);}
+  .section-head h2{font-size:clamp(27px,3.4vw,36px);margin-top:14px;}
+  .section-head p{margin-top:14px;font-size:16px;}
+
+  /* WHAT IS RPAC */
+  .what-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .what-copy p{font-size:16px;margin-bottom:16px;}
+  .what-copy p:last-child{margin-bottom:0;}
+  .icon-list{display:flex;flex-direction:column;gap:22px;}
+  .icon-row{display:flex;gap:16px;align-items:flex-start;}
+  .icon-row .ic{
+    width:44px;height:44px;border-radius:10px;background:var(--paper-soft);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    border:1px solid var(--line);
+  }
+  .icon-row .ic svg{width:21px;height:21px;stroke:var(--red);}
+  .icon-row h3{font-size:15.5px;margin-bottom:4px;}
+  .icon-row p{font-size:14px;}
+
+  /* IMPACT STATS */
+  .impact{background:var(--navy);color:#fff;}
+  .impact .section-head h2{color:#fff;}
+  .impact .section-head p{color:#c3d0da;}
+  .impact .section-head .eyebrow{background:rgba(255,255,255,0.12);color:var(--gold);}
+  .impact .section-head .eyebrow .dot{background:var(--gold);}
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .impact-card{text-align:center;padding:8px;}
+  .impact-card .num{font-size:clamp(32px,3.6vw,44px);font-weight:800;color:var(--gold);}
+  .impact-card .lbl{font-size:13.5px;color:#c3d0da;margin-top:8px;line-height:1.5;}
+
+  /* INVESTMENT LEVELS */
+  .levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .level-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;
+    background:var(--paper);display:flex;flex-direction:column;gap:10px;
+    transition:box-shadow .2s ease,transform .2s ease;
+  }
+  .level-card:hover{box-shadow:0 20px 40px -20px rgba(18,36,55,0.18);transform:translateY(-2px);}
+  .level-card.featured{border-color:var(--red);position:relative;}
+  .level-card .tier-badge{
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#a9e08c);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;color:var(--navy-dark);
+  }
+  .level-card.featured .tier-badge{background:linear-gradient(135deg,var(--red),#8fce74);color:#fff;}
+  .level-card .tier-name{font-size:15.5px;font-weight:700;color:var(--navy);}
+  .level-card .tier-amt{font-size:13.5px;font-weight:600;color:var(--red);}
+  .level-card .tier-desc{font-size:12.5px;color:var(--ink-faint);line-height:1.5;}
+
+  /* BADGES / RECOGNITION */
+  .badges-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .badge-card{
+    text-align:center;padding:30px 18px;border-radius:var(--radius);
+    background:var(--paper-soft);border:1px solid var(--line);
+  }
+  .badge-ring{
+    width:66px;height:66px;border-radius:50%;margin:0 auto 16px;
+    background:#fff;border:3px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .badge-ring svg{width:28px;height:28px;stroke:var(--navy);}
+  .badge-card h3{font-size:14.5px;margin-bottom:6px;}
+  .badge-card p{font-size:12.5px;}
+
+  /* TESTIMONIAL */
+  .quote-section{background:var(--paper-soft);}
+  .quote-card{
+    max-width:760px;margin:0 auto;text-align:center;
+  }
+  .quote-mark{font-family:'Fraunces',serif;font-size:64px;color:var(--gold);line-height:1;margin-bottom:8px;}
+  .quote-card p.quote{font-size:22px;line-height:1.5;color:var(--navy);font-family:'Fraunces',serif;font-weight:500;}
+  .quote-person{margin-top:24px;font-size:14px;color:var(--ink-soft);font-weight:600;}
+  .quote-person span{color:var(--ink-faint);font-weight:400;}
+
+  /* 3 THINGS TO KNOW */
+  .know-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;}
+  .know-card{
+    background:var(--paper-soft);border-radius:12px;padding:22px;
+    border-left:3px solid var(--red);
+  }
+  .know-card .kn{font-family:'Fraunces',serif;font-size:26px;color:var(--red);font-weight:600;margin-bottom:6px;}
+  .know-card h4{font-size:14.5px;margin-bottom:6px;}
+  .know-card p{font-size:13px;line-height:1.55;}
+
+  /* REAL MEMBER STORIES */
+  .stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .story-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    background:var(--paper);display:flex;flex-direction:column;gap:16px;
+  }
+  .story-tag{
+    display:inline-flex;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.03em;
+    text-transform:uppercase;color:var(--teal);background:rgba(28,122,140,0.09);
+    padding:5px 10px;border-radius:100px;
+  }
+  .story-card p.narrative{font-size:14.5px;line-height:1.65;color:var(--ink);}
+  .story-foot{display:flex;align-items:center;gap:12px;padding-top:6px;border-top:1px solid var(--line);}
+  .story-foot .name{font-size:13.5px;font-weight:700;color:var(--navy);}
+  .story-foot .loc{font-size:12px;color:var(--ink-faint);}
+  .stories-note{text-align:center;font-size:12.5px;color:var(--ink-faint);margin-top:22px;}
+
+  /* STATEMENT BANNER */
+  .statement-section{
+    background:linear-gradient(120deg,var(--navy),var(--ocean));
+    border-radius:26px;padding:64px 40px;text-align:center;color:#fff;
+    max-width:var(--maxw);margin:0 auto;position:relative;overflow:hidden;
+  }
+  .statement-section::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 85% 20%, rgba(232,131,78,0.35), transparent 55%);
+    pointer-events:none;
+  }
+  .statement-section h2{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(34px,5vw,58px);color:#fff;letter-spacing:-0.01em;position:relative;
+  }
+  .statement-section h2 span{color:var(--sunset);}
+  .statement-section p{
+    margin-top:16px;font-size:16px;color:#cfe3e8;max-width:520px;
+    margin-left:auto;margin-right:auto;position:relative;
+  }
+
+  /* PARTICIPATION CTA */
+  .participation-banner{
+    background:var(--paper-soft);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;
+  }
+  .participation-banner .pstat{text-align:center;}
+  .participation-banner .pstat .num{font-size:42px;font-weight:800;color:var(--red);line-height:1;}
+  .participation-banner .pstat .lbl{font-size:12px;color:var(--ink-faint);margin-top:6px;max-width:110px;}
+  .participation-banner .pcopy h3{font-size:19px;margin-bottom:8px;}
+  .participation-banner .pcopy p{font-size:14.5px;}
+
+  /* LEADER / CHAIR MESSAGE */
+  .leader-section{background:var(--navy);color:#fff;border-radius:22px;padding:52px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;}
+  .leader-photo{
+    width:104px;height:104px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--gold),#a9e08c);
+    display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:800;color:var(--navy-dark);
+    border:3px solid rgba(255,255,255,0.25);
+  }
+  .leader-quote{font-family:'Fraunces',serif;font-size:19px;line-height:1.55;color:#fff;font-weight:500;}
+  .leader-name{margin-top:16px;font-size:14px;color:#c3d0da;}
+  .leader-name strong{color:#fff;}
+
+  /* NEWSLETTER / RESOURCES */
+  .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .resource-card{
+    display:flex;gap:16px;padding:22px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--paper);align-items:flex-start;
+  }
+  .resource-icon{
+    width:44px;height:44px;border-radius:10px;background:var(--paper-soft);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;border:1px solid var(--line);
+  }
+  .resource-icon svg{width:20px;height:20px;stroke:var(--teal);}
+  .resource-card h4{font-size:14.5px;margin-bottom:5px;}
+  .resource-card p{font-size:12.5px;margin-bottom:10px;}
+  .resource-card a{font-size:12.5px;font-weight:700;color:var(--red);}
+
+  /* ADVOCACY PRIORITIES */
+  .priority-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .priority-card{
+    border-radius:var(--radius);padding:26px 22px;background:var(--paper);
+    border:1px solid var(--line);border-top:3px solid var(--teal);
+  }
+  .priority-card:nth-child(2){border-top-color:var(--red);}
+  .priority-card:nth-child(3){border-top-color:var(--gold);}
+  .priority-card:nth-child(4){border-top-color:var(--navy);}
+  .priority-card h3{font-size:15.5px;margin-bottom:8px;}
+  .priority-card p{font-size:13.5px;line-height:1.6;}
+
+  /* RPAC IN ACTION — video + social */
+  .action-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;}
+  .video-card{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(135deg,var(--navy),#1c3f60);
+    aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+  }
+  .video-card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 60%);
+  }
+  .play-btn{
+    width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,0.95);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 12px 30px rgba(0,0,0,0.35);transition:transform .15s ease;position:relative;z-index:1;
+  }
+  .play-btn:hover{transform:scale(1.06);}
+  .play-btn svg{width:26px;height:26px;fill:var(--red);margin-left:4px;}
+  .video-caption{
+    position:absolute;bottom:0;left:0;right:0;padding:20px 24px;
+    background:linear-gradient(0deg, rgba(8,20,33,0.85), transparent);
+    color:#fff;z-index:1;
+  }
+  .video-caption h3{font-size:15.5px;color:#fff;}
+  .video-caption p{font-size:12.5px;color:#c3d0da;margin-top:4px;}
+  .video-thumbs{display:flex;flex-direction:column;gap:14px;}
+  .video-thumb{
+    display:flex;gap:14px;align-items:center;padding:12px;border-radius:10px;
+    border:1px solid var(--line);background:var(--paper);transition:box-shadow .15s ease;
+  }
+  .video-thumb:hover{box-shadow:0 12px 26px -16px rgba(18,36,55,0.25);}
+  .video-thumb .thumb-img{
+    width:64px;height:44px;border-radius:6px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--teal),var(--navy));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .video-thumb .thumb-img svg{width:14px;height:14px;fill:#fff;}
+  .video-thumb h4{font-size:13.5px;font-weight:600;color:var(--navy);}
+  .video-thumb span{font-size:11.5px;color:var(--ink-faint);}
+
+  .social-strip{margin-top:44px;}
+  .social-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px;}
+  .social-head h3{font-size:16px;}
+  .social-handles{display:flex;gap:14px;}
+  .social-handles a{
+    display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink-soft);
+    border:1px solid var(--line);padding:7px 13px;border-radius:100px;
+  }
+  .social-handles a:hover{color:var(--red);border-color:var(--red);}
+  .social-handles svg{width:14px;height:14px;}
+  .social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .social-post{
+    border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--paper);
+  }
+  .social-post .img{
+    aspect-ratio:1/1;background:linear-gradient(135deg,var(--teal),var(--navy));
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .social-post .img svg{width:24px;height:24px;stroke:rgba(255,255,255,0.85);}
+  .social-post .plat{
+    position:absolute;top:10px;left:10px;width:26px;height:26px;border-radius:50%;
+    background:#fff;display:flex;align-items:center;justify-content:center;
+  }
+  .social-post .plat svg{width:13px;height:13px;stroke:var(--navy);}
+  .social-post .cap{padding:12px 14px;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+
+  /* CTA BANNER */
+  .cta-banner{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--red) 140%);
+    border-radius:22px;padding:64px 48px;text-align:center;color:#fff;
+    max-width:var(--maxw);margin:0 auto;
+  }
+  .cta-banner h2{font-size:clamp(26px,3.2vw,34px);color:#fff;}
+  .cta-banner p{color:#d7e6da;margin-top:12px;font-size:15.5px;max-width:480px;margin-left:auto;margin-right:auto;}
+  .cta-banner .hero-cta{justify-content:center;margin-top:28px;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:60px 0 0;background:var(--navy-dark);color:#c3d0da;}
+  .footer-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding-bottom:48px;}
+  .footer-brand .logo-text .org{color:#9fb0bd;}
+  .footer-brand .logo-text .rpac{color:#fff;}
+  .footer-brand p{margin-top:16px;font-size:13px;max-width:280px;color:#9fb0bd;line-height:1.6;}
+  .footer-col h4{font-size:13px;margin-bottom:16px;color:#fff;}
+  .footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px;}
+  .footer-col a{font-size:13.5px;color:#9fb0bd;}
+  .footer-col a:hover{color:#fff;}
+  .footer-legal{
+    border-top:1px solid rgba(255,255,255,0.1);padding:22px 0;font-size:11.5px;color:#7c8fa0;line-height:1.7;
+  }
+  .footer-bottom-row{display:flex;justify-content:space-between;align-items:center;padding-top:18px;font-size:12.5px;color:#7c8fa0;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:980px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;padding-bottom:56px;}
+    .what-grid{grid-template-columns:1fr;gap:36px;}
+    .impact-grid{grid-template-columns:1fr 1fr;}
+    .levels-grid{grid-template-columns:1fr 1fr;}
+    .badges-grid{grid-template-columns:1fr 1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    section{padding:60px 0;}
+    .top-strip .right{display:none;}
+    .action-grid{grid-template-columns:1fr;}
+    .social-grid{grid-template-columns:1fr 1fr;}
+    .priority-grid{grid-template-columns:1fr 1fr;}
+    .participation-banner{grid-template-columns:1fr;text-align:center;}
+    .leader-section{grid-template-columns:1fr;text-align:center;padding:36px 28px;}
+    .leader-photo{margin:0 auto;}
+    .resource-grid{grid-template-columns:1fr;}
+    .know-list{grid-template-columns:1fr;}
+    .stories-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+  <div class="wrap">
+    <span>Hawai'i Association of REALTORS® — 11,000 members statewide</span>
+    <div class="right">
+      <a href="#">Member Login</a>
+      <a href="#">hawaiirealtors.com</a>
+    </div>
+  </div>
+</div>
+<div class="lei-rule"></div>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL8AAABICAYAAACnfSSnAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAALiIAAC4iAari3ZIAAAWIaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4xLWMwMDIgNzkuYTFjZDEyZiwgMjAyNC8xMS8xMS0xOTowODo0NiAgICAgICAgIj4NCgk8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPg0KCQk8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjYuMiAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTA0LTI1VDEwOjQ3OjQ0LTEwOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0wNC0yNVQxNDozODowMy0xMDowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNS0wNC0yNVQxNDozODowMy0xMDowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MGY2NzllZGEtZWIyMy05NjQ4LWI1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" alt="Hawai'i REALTORS® logo" style="height:44px;width:auto;flex-shrink:0;">
+      <span style="width:1px;height:34px;background:var(--line);display:inline-block;"></span>
+      <span class="logo-text">
+        <span class="org">Advocacy</span>
+        <span class="rpac">RPAC<span>·</span> Invest</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About RPAC</a>
+      <a href="#impact">Our Impact</a>
+      <a href="#levels">Investment Levels</a>
+      <a href="#recognition">Recognition</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-red">Invest Now</a>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="breadcrumb">
+  <div class="wrap">
+    <a href="#">Home</a><span class="sep">/</span>
+    <a href="#">Advocacy</a><span class="sep">/</span>
+    <span class="current">RPAC</span>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> REALTORS® Political Action Committee</div>
+        <h1>Protecting the dream of<br>homeownership <em>starts with you</em>.</h1>
+        <p class="sub">RPAC is the REALTOR® Party's strongest tool for defending private property rights and the real estate industry across Hawai'i — funded entirely by voluntary member investments, not dues.</p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-red btn-lg">Invest Now</a>
+          <a href="#about" class="btn btn-white btn-lg">Learn how RPAC works ↓</a>
+        </div>
+        <p class="hero-disclaimer">Contributions to RPAC are voluntary and used for political purposes. Amounts are not deductible for federal income tax purposes. Investments are split between the state and national committees subject to state law.</p>
+      </div>
+      <div class="goal-card">
+        <h3>2026 Statewide Goal</h3>
+        <div class="goal-amounts">
+          <span class="raised">$412,000 raised</span>
+          <span class="of-goal">of $650,000 goal</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <div class="goal-meta">
+          <div class="stat"><div class="num">2,140</div><div class="lbl">Members invested</div></div>
+          <div class="stat"><div class="num">19%</div><div class="lbl">Fair Share participation</div></div>
+          <div class="stat"><div class="num">64%</div><div class="lbl">Of goal reached</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-divider" style="margin-top:-2px;">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#f3f6f4" d="M0,32 C240,60 480,4 720,20 C960,36 1200,54 1440,24 L1440,60 L0,60 Z"/></svg>
+  </div>
+
+  <!-- CHAPTERS STRIP -->
+  <section class="chapters">
+    <div class="wrap">
+      <p>Representing REALTOR® associations across the islands</p>
+      <div class="chapter-row">
+        <span>Honolulu Board of REALTORS®</span>
+        <span>Hawai'i Island REALTORS®</span>
+        <span>REALTORS® Association of Maui</span>
+        <span>Kauai Board of REALTORS®</span>
+        <span>West Hawai'i REALTORS®</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS RPAC -->
+  <section id="about" class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> About RPAC</div>
+      <h2>One of the most effective advocacy tools in real estate</h2>
+      <p>RPAC doesn't support candidates based on party — it supports those who understand and support the issues important to REALTORS® and private property owners.</p>
+    </div>
+    <div class="what-grid">
+      <div class="what-copy">
+        <p>Every year, legislation at the State Capitol and in county councils can directly affect how you do business — from transfer taxes and short-term rental rules to zoning, permitting, and property tax policy.</p>
+        <p>RPAC gives Hawai'i REALTORS® a seat at the table. Your investment funds candidate support, grassroots mobilization, and issue advocacy so the REALTOR® voice is heard before decisions are made, not after.</p>
+        <p>It's 100% voluntary, separate from your membership dues, and every dollar stays working for the issues that protect your business and your clients' right to own property.</p>
+      </div>
+      <div class="icon-list">
+        <div class="icon-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7l-9-5z"/></svg></div>
+          <div><h3>Protects private property rights</h3><p>Opposes legislation that restricts an owner's ability to buy, sell, rent, or use property.</p></div>
+        </div>
+        <div class="icon-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><h3>Supports pro-REALTOR® candidates</h3><p>Backs local and state candidates, regardless of party, who champion real estate and housing issues.</p></div>
+        </div>
+        <div class="icon-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg></div>
+          <div><h3>Funds grassroots advocacy</h3><p>Powers REALTOR® Legislative Week, the Government Affairs Committee, and rapid-response calls to action.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="know-list">
+      <div class="know-card">
+        <div class="kn">01</div>
+        <h4>It's not a tax or a due</h4>
+        <p>RPAC is 100% voluntary. It's separate from your membership dues — no one is ever required to invest.</p>
+      </div>
+      <div class="know-card">
+        <div class="kn">02</div>
+        <h4>Think of it like insurance</h4>
+        <p>You hope you never need it, but when a bill threatens how you do business, RPAC is what's already in the room.</p>
+      </div>
+      <div class="know-card">
+        <div class="kn">03</div>
+        <h4>Every dollar has a job</h4>
+        <p>RPAC money doesn't go to a general fund — it directly backs candidates and issues that affect Hawai'i real estate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL MEMBER STORIES -->
+  <section id="stories" class="wrap" style="background:var(--paper-soft);border-radius:28px;">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> Why members invest</div>
+      <h2>This isn't abstract policy. It's someone's transaction.</h2>
+      <p>Hawai'i REALTORS® on the moments RPAC-backed advocacy showed up for them and their clients.</p>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card">
+        <span class="story-tag">Post-wildfire rebuilding</span>
+        <p class="narrative">"After the Lahaina fire, my clients just wanted a clear path to rebuild. Watching RPAC-backed advocates push for faster permitting made me realize this work isn't political to me — it's personal. It's my neighbors."</p>
+        <div class="story-foot">
+          <div><div class="name">Sample Member</div><div class="loc">Maui REALTOR® · illustrative story</div></div>
+        </div>
+      </div>
+      <div class="story-card">
+        <span class="story-tag">Short-term rental rules</span>
+        <p class="narrative">"When new rental restrictions were proposed, half my clients called me confused and scared about their investment. RPAC gave our association a real voice in that conversation — before the vote, not after."</p>
+        <div class="story-foot">
+          <div><div class="name">Sample Member</div><div class="loc">O'ahu REALTOR® · illustrative story</div></div>
+        </div>
+      </div>
+      <div class="story-card">
+        <span class="story-tag">First-time buyers</span>
+        <p class="narrative">"I got into this business to help local families own a home here. RPAC is the reason I feel like I'm not fighting that battle alone — there's a whole association backing the policies that keep ownership possible."</p>
+        <div class="story-foot">
+          <div><div class="name">Sample Member</div><div class="loc">Hawai'i Island REALTOR® · illustrative story</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="stories-note">These are illustrative placeholder stories for this mockup — swap in real member quotes and photos before publishing.</p>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="wrap">
+    <div class="statement-section">
+      <h2>This is <span>YouRPAC</span>.</h2>
+      <p>Not a committee across town — it's the members you sit next to at broker meetings, showings, and closings. Every investment is a REALTOR® like you, showing up for the issues that shape your business.</p>
+    </div>
+  </section>
+
+  <!-- ADVOCACY PRIORITIES -->
+  <section id="priorities" class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> Advocacy priorities</div>
+      <h2>What RPAC dollars fight for in Hawai'i</h2>
+      <p>Nonpartisan support for the policies that keep homeownership and real estate business possible across the islands.</p>
+    </div>
+    <div class="priority-grid">
+      <div class="priority-card">
+        <h3>Housing affordability &amp; supply</h3>
+        <p>Advocating to cut red tape and expand housing supply so ownership stays within reach across every income level.</p>
+      </div>
+      <div class="priority-card">
+        <h3>Property rights &amp; ownership</h3>
+        <p>Opposing bills that limit an owner's ability to buy, sell, rent, or otherwise use their property.</p>
+      </div>
+      <div class="priority-card">
+        <h3>Infrastructure &amp; community growth</h3>
+        <p>Supporting water, transportation, and broadband investments that let island communities grow responsibly.</p>
+      </div>
+      <div class="priority-card">
+        <h3>Smart tax &amp; regulatory policy</h3>
+        <p>Pushing back on transfer taxes and short-term rental rules that would make transactions harder for everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RPAC IN ACTION -->
+  <section id="in-action" class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> RPAC in action</div>
+      <h2>See what your investment is doing</h2>
+      <p>Video updates from the Capitol and county councils, plus what RPAC is sharing on social media.</p>
+    </div>
+
+    <div class="action-grid">
+      <div class="video-card">
+        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="video-caption">
+          <h3>2026 Legislative Session Recap</h3>
+          <p>3:42 · Government Affairs Committee update</p>
+        </div>
+      </div>
+      <div class="video-thumbs">
+        <div class="video-thumb">
+          <div class="thumb-img"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div><h4>Why RPAC matters: 60 seconds</h4><span>0:58 · RPAC 101</span></div>
+        </div>
+        <div class="video-thumb">
+          <div class="thumb-img"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div><h4>Short-term rental bill, explained</h4><span>2:15 · Policy update</span></div>
+        </div>
+        <div class="video-thumb">
+          <div class="thumb-img"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div><h4>Meet a Sterling R investor</h4><span>1:30 · Member spotlight</span></div>
+        </div>
+        <div class="video-thumb">
+          <div class="thumb-img"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div><h4>REALTOR® Legislative Week recap</h4><span>4:05 · Event highlights</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-strip">
+      <div class="social-head">
+        <h3>Follow RPAC on social</h3>
+        <div class="social-handles">
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg> @hawaiirpac</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> Hawai'i RPAC</a>
+          <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg> @HI_Realtors</a>
+        </div>
+      </div>
+      <div class="social-grid">
+        <div class="social-post">
+          <div class="img"><div class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg></div>
+          <div class="cap">"Mahalo to everyone who showed up for Legislative Week 2026! 💪" — Instagram</div>
+        </div>
+        <div class="social-post">
+          <div class="img"><div class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div class="cap">Live from the State Capitol: today's committee hearing recap — Facebook</div>
+        </div>
+        <div class="social-post">
+          <div class="img"><div class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+          <div class="cap">Bill tracker update: 3 priority bills moved out of committee — X</div>
+        </div>
+        <div class="social-post">
+          <div class="img"><div class="plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></div>
+          <div class="cap">Congrats to our newest Sterling R investors! 🎉 — Instagram</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact" class="impact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="dot"></span> Statewide impact</div>
+        <h2>What your investment makes possible</h2>
+        <p>Illustrative figures for this mockup — swap in HAR's actual year-end totals before publishing.</p>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card"><div class="num">120+</div><div class="lbl">Bills tracked at the Legislature each session</div></div>
+        <div class="impact-card"><div class="num">45</div><div class="lbl">Candidates supported statewide in 2026</div></div>
+        <div class="impact-card"><div class="num">11K</div><div class="lbl">REALTOR® members represented</div></div>
+        <div class="impact-card"><div class="num">5</div><div class="lbl">Island associations united through RPAC</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTICIPATION CTA -->
+  <section class="wrap" style="padding-top:0;padding-bottom:0;">
+    <div class="participation-banner">
+      <div class="pstat">
+        <div class="num">19%</div>
+        <div class="lbl">of HAR members currently invest in RPAC</div>
+      </div>
+      <div class="pcopy">
+        <h3>Imagine what we could do if that number doubled.</h3>
+        <p>Fewer than 1 in 5 members invest today — yet RPAC's results depend on all of us. Every additional investor strengthens our voice at the Capitol and in county council chambers.</p>
+      </div>
+      <a href="#levels" class="btn btn-red btn-lg">Get Involved</a>
+    </div>
+  </section>
+
+  <!-- INVESTMENT LEVELS -->
+  <section id="levels" class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> Investment levels</div>
+      <h2>Every level of investment moves the needle</h2>
+      <p>Choose the tier that works for you — one-time or recurring, all contributions are voluntary.</p>
+    </div>
+    <div class="levels-grid">
+      <div class="level-card featured">
+        <div class="tier-badge">P</div>
+        <div class="tier-name">Platinum R</div>
+        <div class="tier-amt">$10,000 + $5,000 sustaining</div>
+        <div class="tier-desc">Major investor recognition at the highest statewide level.</div>
+      </div>
+      <div class="level-card">
+        <div class="tier-badge">G</div>
+        <div class="tier-name">Golden R</div>
+        <div class="tier-amt">$5,000 + $2,000 sustaining</div>
+        <div class="tier-desc">Major investor recognition with national RPAC pin.</div>
+      </div>
+      <div class="level-card">
+        <div class="tier-badge">C</div>
+        <div class="tier-name">Crystal R</div>
+        <div class="tier-amt">$2,500 + $1,500 sustaining</div>
+        <div class="tier-desc">Major investor status, recognized at state events.</div>
+      </div>
+      <div class="level-card">
+        <div class="tier-badge">S</div>
+        <div class="tier-name">Sterling R</div>
+        <div class="tier-amt">$1,000 annually</div>
+        <div class="tier-desc">Entry-level major investor tier.</div>
+      </div>
+      <div class="level-card">
+        <div class="tier-badge" style="background:linear-gradient(135deg,var(--teal),var(--ocean));"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;"><ellipse cx="12" cy="13" rx="7" ry="6"/><path d="M12 7c-1-2-3-3-4-2M12 7c1-2 3-3 4-2M6 11c-2 0-3 1-3 2M18 11c2 0 3 1 3 2M8 19c-1 1-2 2-2 3M16 19c1 1 2 2 2 3"/></svg></div>
+        <div class="tier-name">Honu Club</div>
+        <div class="tier-amt">$500 – $999</div>
+        <div class="tier-desc">A local Hawai'i-branded mid-tier investor club.</div>
+      </div>
+      <div class="level-card">
+        <div class="tier-badge">99</div>
+        <div class="tier-name">99 Club</div>
+        <div class="tier-amt">$99 – $499</div>
+        <div class="tier-desc">An accessible entry point for active members.</div>
+      </div>
+      <div class="level-card">
+        <div class="tier-badge">I</div>
+        <div class="tier-name">Investor</div>
+        <div class="tier-amt">$25 – $98</div>
+        <div class="tier-desc">Every investor helps RPAC reach its goal.</div>
+      </div>
+      <div class="level-card">
+        <div class="tier-badge">?</div>
+        <div class="tier-name">Custom Amount</div>
+        <div class="tier-amt">You choose</div>
+        <div class="tier-desc">Give what works for you, one-time or monthly.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOGNITION / BADGES -->
+  <section id="recognition" class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> Recognition</div>
+      <h2>RPAC Hall of Fame & Major Investors</h2>
+      <p>Members who go above and beyond are recognized statewide and nationally.</p>
+    </div>
+    <div class="badges-grid">
+      <div class="badge-card">
+        <div class="badge-ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7l-9-5z"/></svg></div>
+        <h3>Hall of Fame</h3>
+        <p>$25,000+ in lifetime cumulative investment.</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M9 14 6 22l6-4 6 4-3-8"/></svg></div>
+        <h3>President's Circle</h3>
+        <p>Top annual investors recognized by HAR leadership.</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3>Major Investors</h3>
+        <p>Sterling R and above, listed with national RPAC.</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+        <h3>State Investors</h3>
+        <p>Every Hawai'i member who invested this year.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL (placeholder — swap for a real member quote) -->
+  <section class="quote-section">
+    <div class="wrap quote-card">
+      <div class="quote-mark">"</div>
+      <p class="quote">RPAC is the reason we had a voice when short-term rental rules were being rewritten. It's the cheapest insurance policy our industry has.</p>
+      <div class="quote-person">Sample quote — Member Name, Island Chapter <span>· placeholder, replace before publishing</span></div>
+    </div>
+  </section>
+
+  <!-- CHAIR / TRUSTEE MESSAGE (placeholder — swap for real leadership photo & quote) -->
+  <section class="wrap">
+    <div class="leader-section">
+      <div class="leader-photo">RT</div>
+      <div>
+        <p class="leader-quote">"RPAC isn't a fundraiser — it's how our members show up before the vote is taken, not after. Every tier of investment, from $25 to Platinum R, adds another voice the Legislature has to listen to."</p>
+        <div class="leader-name"><strong>Sample Name</strong>, RPAC Trustee &amp; Government Affairs Chair <span style="color:#8a97a3;">· placeholder, replace before publishing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER / RESOURCES -->
+  <section class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> Resources</div>
+      <h2>Stay in the loop</h2>
+      <p>Tools and updates to help you understand exactly what RPAC is working on.</p>
+    </div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="resource-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h6"/></svg></div>
+        <div>
+          <h4>RPAC Quarterly Spotlight</h4>
+          <p>A short newsletter recapping wins, upcoming votes, and top investors.</p>
+          <a href="#">Download PDF →</a>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 7h6M9 12h6M9 17h3"/></svg></div>
+        <div>
+          <h4>Legislative talking points</h4>
+          <p>Plain-language summaries of the bills RPAC is tracking this session.</p>
+          <a href="#">View bill tracker →</a>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg></div>
+        <div>
+          <h4>What's my return?</h4>
+          <p>See examples of policy wins tied directly back to RPAC-backed advocacy.</p>
+          <a href="#">See examples →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap">
+    <div class="cta-banner">
+      <h2>Your business depends on smart public policy.</h2>
+      <p>Invest in RPAC today and help protect the future of real estate in Hawai'i.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn btn-white btn-lg">Invest Now</a>
+        <a href="#" class="btn btn-lg" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.4);">Set up monthly giving</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="wave-divider" style="margin-top:36px;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#001b3d" d="M0,24 C240,54 480,60 720,36 C960,12 1200,6 1440,30 L1440,60 L0,60 Z"/></svg>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <span style="background:#fff;border-radius:10px;padding:8px 10px;display:inline-flex;align-items:center;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL8AAABICAYAAACnfSSnAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAALiIAAC4iAari3ZIAAAWIaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/Pg0KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4xLWMwMDIgNzkuYTFjZDEyZiwgMjAyNC8xMS8xMS0xOTowODo0NiAgICAgICAgIj4NCgk8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPg0KCQk8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjYuMiAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTA0LTI1VDEwOjQ3OjQ0LTEwOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0wNC0yNVQxNDozODowMy0xMDowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNS0wNC0yNVQxNDozODowMy0xMDowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MGY2NzllZGEtZWIyMy05NjQ4LWI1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" alt="Hawai'i REALTORS® logo" style="height:38px;width:auto;"></span>
+          <span class="logo-text">
+            <span class="org" style="color:#9fb0bd;">RPAC · Advocacy</span>
+            <span class="rpac">Value. Voice. Vision.</span>
+          </span>
+        </a>
+        <p>The voice for real estate in Hawai'i — protecting property rights and the industry through voluntary member investment.</p>
+      </div>
+      <div class="footer-col">
+        <h4>RPAC</h4>
+        <ul><li><a href="#about">About RPAC</a></li><li><a href="#levels">Investment levels</a></li><li><a href="#recognition">Major investors</a></li><li><a href="#">Fair Share program</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Advocacy</h4>
+        <ul><li><a href="#">Government affairs</a></li><li><a href="#">Legislative updates</a></li><li><a href="#">Candidate endorsements</a></li><li><a href="#">Legislative Week</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Association</h4>
+        <ul><li><a href="#">About HAR</a></li><li><a href="#">Member benefits</a></li><li><a href="#">Island chapters</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      Contributions to RPAC are voluntary and are used for political purposes. The amount indicated is merely a guideline and you may contribute more or less than the suggested amount. You may refuse to contribute without reprisal, and the National Association of REALTORS® or any of its state or local associations will not favor or disfavor any member because of the amount contributed. 70% of each contribution is used by your state PAC to support state and local political candidates; until it reaches its cap, the remaining 30% is sent to National RPAC to support federal candidates and is charged against your limits under 52 U.S.C. 30116. Federal law requires RPAC to use its best efforts to collect and report the name, mailing address, occupation, and employer of individuals whose contributions exceed $200 in a calendar year. This is a mockup disclaimer — confirm current compliance language with HAR's legal counsel before publishing.
+    </div>
+    <div class="footer-bottom-row">
+      <span>© 2026 Hawai'i Association of REALTORS®. Mockup for internal review only.</span>
+      <span>hawaiirealtors.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const isOpen = links.style.display === 'flex';
+    if (isOpen) {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 32px;gap:18px;border-bottom:1px solid #e2e8ec;';
+    }
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (window.innerWidth <= 980) links.style.display = 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
